@@ -1,9 +1,24 @@
-# nhplug-quickstart
+# nhplug-claude-quickstart
 
-NH투자증권 **PLUG Open API**([nhplug.com](https://www.nhplug.com))로 국내주식 첫 주문을 넣어보는
-최소 스크립트 모음입니다. 공식 Python SDK [`nhplug`](https://github.com/PLUG-OpenAPI/nhplug-sdk)만
-사용하며, 계좌 확인 → 시세 → 매수가능 → 주문 → 체결 확인 → 취소/매도까지 한 파일 = 한 API 로
-따라갈 수 있게 구성했습니다.
+NH투자증권 **PLUG Open API**([nhplug.com](https://www.nhplug.com)) 국내주식 첫 주문을
+**Claude Code 만으로** 진행하는 프로젝트입니다. 앱키를 `.env` 에 넣고 Claude Code 를 열면,
+계좌 확인 → 입금 안내 → 시세 → dry-run → (사용자 승인 후) 주문 → 체결 확인까지 Claude 가
+`CLAUDE.md` 의 절차를 따라 대신 진행합니다. PLUG 첫 거래 이벤트 참여용으로 만들었습니다.
+
+공식 Python SDK [`nhplug`](https://github.com/PLUG-OpenAPI/nhplug-sdk)만 사용하며, 스크립트는
+한 파일 = 한 API 로 구성되어 있어 사람이 직접 실행해도 됩니다.
+
+## Claude Code 로 사용하기
+
+```bash
+git clone https://github.com/mgh3326/nhplug-claude-quickstart && cd nhplug-claude-quickstart
+cp .env.example .env   # 앱키/시크릿 입력
+claude                 # Claude Code 실행 후: "이벤트 첫 체결 진행해줘"
+```
+
+Claude 는 `CLAUDE.md` 의 안전 규칙을 따릅니다 — 지정가만, dry-run 먼저, 실제 주문(`--confirm`)은
+**사용자가 명시 승인한 턴에만** 전송합니다. 실측 기준 왕복(매수+매도) 비용은 1주 26,000원짜리
+종목에서 약 44원(수수료 1bp×2 + 매도 농특세 0.15%)입니다.
 
 > ⚠️ **면책**: 개인 학습·기록용 비공식 예제입니다. NH투자증권과 무관하며, 기본 호출 대상은
 > **운영(실제 체결)** 입니다. 모든 투자 손익의 책임은 본인에게 있습니다.
@@ -66,6 +81,12 @@ $PY 04_buy.py --acct <계좌> 005930 <가격> --market NXT --confirm
 - **유량 실측 초당 ~5회**, 429는 자동 재시도하지 않습니다.
 - 모의투자 리허설: `.env`의 `NHPLUG_BASE_URL`을 moapi로 전환 + `acct_type=03` 계좌 필요.
   (토큰 발급은 운영 전용이라 `NHPLUG_AUTH_URL`은 그대로 둡니다)
+
+## 실측 기록 (2026-08-24)
+
+이 레포의 절차로 실제 왕복 체결을 완료했습니다: 005940 1주 매수 @25,900(주문번호 2176327,
+`rsp_cd 00048`) → 1주 매도 @25,900(주문번호 2191139, `rsp_cd 00047`), 양쪽 모두 체결 1/1.
+자세한 함정(11512, NXT 거래불가종목, 성공코드 안전망)은 `CLAUDE.md` 의 실측 노트 참고.
 
 ## 참고 문서
 
