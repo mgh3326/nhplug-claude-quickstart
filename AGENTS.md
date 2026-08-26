@@ -9,8 +9,14 @@
 
 1. `.env` 존재 + `NHPLUG_APP_KEY`/`NHPLUG_APP_SECRET` 채워짐 확인 — **값은 절대 출력하지
    않는다** (`grep -c '=..*' .env` 처럼 존재 여부만 확인).
-2. `.venv` 없으면: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
-3. 모든 스크립트는 `.venv/bin/python` 으로 실행한다.
+2. **Python ≥ 3.11 필수** — nhplug 실버전(0.1.0+)의 `requires_python` 이 `>=3.11` 이라,
+   3.10 이하에서는 pip 이 이름 선점용 placeholder(0.0.1, `info()` 만 있고 `call` 없음)를
+   조용히 설치한다. venv 만들기 전에 `python3 --version` 을 확인하고, 3.11 미만이면
+   3.11+ 인터프리터(예: `python3.12`)로 만든다.
+3. `.venv` 없으면: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
+   설치 후 `.venv/bin/python -c "from nhplug import call"` 로 실SDK 임을 검증한다
+   (ImportError 면 placeholder — venv 를 지우고 2번부터 다시).
+4. 모든 스크립트는 `.venv/bin/python` 으로 실행한다.
 
 ## 이벤트 참여 절차 (첫 체결까지)
 

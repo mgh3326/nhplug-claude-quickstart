@@ -30,7 +30,9 @@ codex                  # 또는 Codex CLI: 같은 프롬프트 (AGENTS.md 를 �
 ## 준비
 
 1. [nhplug.com](https://www.nhplug.com)에서 API 사용신청 후 앱키/시크릿 발급
-2. 설정 및 설치:
+2. **Python 3.11 이상** 준비 — 3.10 이하에서는 pip 이 nhplug 의 이름 선점용
+   placeholder(0.0.1)를 설치해 `ImportError: cannot import name 'call'` 이 납니다
+3. 설정 및 설치:
 
 ```bash
 cp .env.example .env        # 앱키/시크릿 입력 (커밋 금지)

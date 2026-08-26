@@ -1,1 +1,1 @@
-nhplug
+nhplug>=0.2.1
